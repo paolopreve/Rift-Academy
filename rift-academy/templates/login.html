@@ -1,10 +1,9 @@
 <h1>Accedi</h1>
 {{errors}}
-<form action="login.php" method="post" data-validate="data-validate">
-  {{csrf}}
+<form action="login.php" method="post" id="form-login">
   <p>
     <label for="username">Nome utente (obbligatorio)</label>
-    <input id="username" name="username" type="text" required="required" autocomplete="username" />
+    <input id="username" name="username" type="text" required="required" maxlength="30" autocomplete="username" value="{{username_value}}" />
   </p>
   <p>
     <label for="password"><span lang="en">Password</span> (obbligatoria)</label>
@@ -12,4 +11,4 @@
   </p>
   <p><button type="submit">Accedi</button></p>
 </form>
-<p>Non hai un account? <a href="register.php">Registrati</a></p>
+<p>Non hai un account? <a href="registrazione.php">Registrati</a></p>

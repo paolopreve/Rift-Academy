@@ -3,8 +3,8 @@
 require_once 'includes/auth.php';
 require_once 'includes/db.php';
 
-// Ultime 6 guide di utenti attivi
-$stmt = db()->prepare('SELECT g.id, g.title, g.strategy_text, g.created_at, c.name AS champion_name, c.image_path AS champion_image, r.name AS role_name, u.username AS author_name
+// Ultime 3 guide di utenti attivi
+$stmt = db()->prepare('SELECT g.id, g.title, g.early_game, g.created_at, c.name AS champion_name, c.image_path AS champion_image, r.name AS role_name, u.username AS author_name
                        FROM guides g
                        JOIN champions c ON g.champion_id = c.id
                        JOIN roles r ON g.role_id = r.id
@@ -13,9 +13,8 @@ $stmt = db()->prepare('SELECT g.id, g.title, g.strategy_text, g.created_at, c.na
                        ORDER BY g.created_at DESC
                        LIMIT 3');
 $stmt->execute(['active']);
-$latestGuides = $stmt->fetchAll();
+$latestGuides = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
-// Card delle ultime guide (colonna di destra): ogni dato utente passa da e()
 $latestGuidesHtml = '';
 foreach ($latestGuides as $guide) {
     $latestGuidesHtml .= '<article class="guide-card">';
@@ -24,22 +23,21 @@ foreach ($latestGuides as $guide) {
     $latestGuidesHtml .= '<p class="tags"><span class="tag tag-role" lang="en">' . e($guide['role_name']) . '</span> <span class="tag">' . e($guide['champion_name']) . '</span></p></div>';
     $latestGuidesHtml .= '<div class="guide-card-body">';
     $latestGuidesHtml .= '<h3>' . en(e($guide['title'])) . '</h3>';
-    $latestGuidesHtml .= '<p class="excerpt">' . en(e($guide['strategy_text'])) . '</p>';
+    $latestGuidesHtml .= '<p class="excerpt">' . en(e($guide['early_game'])) . '</p>';
     $latestGuidesHtml .= '<p class="guide-card-foot"><span><strong>' . e($guide['author_name']) . '</strong> · ' . e(data_breve($guide['created_at'])) . '</span>';
-    $latestGuidesHtml .= ' <a href="guide_detail.php?id=' . e($guide['id']) . '">Leggi<span class="visually-hidden"> la guida ' . en(e($guide['title'])) . '</span></a></p>';
+    $latestGuidesHtml .= ' <a href="guida.php?id=' . e($guide['id']) . '">Leggi<span class="visually-hidden"> la guida ' . en(e($guide['title'])) . '</span></a></p>';
     $latestGuidesHtml .= '</div></article>';
 }
 if ($latestGuidesHtml === '') {
     $latestGuidesHtml = '<p>Non ci sono ancora guide pubblicate.</p>';
 }
 
-// Riquadri "Sfoglia per ruolo": icona (decorativa) + nome del ruolo
-$roles = db()->query('SELECT id, name FROM roles ORDER BY id')->fetchAll();
+$roles = db()->query('SELECT id, name FROM roles ORDER BY id')->fetch_all(MYSQLI_ASSOC);
 $roleLinksHtml = '';
 foreach ($roles as $role) {
     // Il file dell'icona ha il nome del ruolo in minuscolo (images/roles/mid.svg)
     $icon = 'images/roles/' . strtolower(preg_replace('/[^A-Za-z]/', '', $role['name'])) . '.svg';
-    $roleLinksHtml .= '<li><a href="search.php?role=' . e($role['id']) . '"><img src="' . e($icon) . '" alt="" width="24" height="24" /> '
+    $roleLinksHtml .= '<li><a href="guide.php?role=' . e($role['id']) . '"><img src="' . e($icon) . '" alt="" width="24" height="24" /> '
         . '<span lang="en">' . e($role['name']) . '</span></a></li>';
 }
 

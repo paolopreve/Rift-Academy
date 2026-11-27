@@ -74,7 +74,11 @@ CREATE TABLE guides (
   champion_id   INT UNSIGNED NOT NULL,
   role_id       TINYINT UNSIGNED NOT NULL,
   title         VARCHAR(120) NOT NULL,
-  strategy_text TEXT NOT NULL,
+  -- la strategia è divisa in quattro parti, ognuna con il suo titolo nella pagina
+  early_game    TEXT NOT NULL,  -- Fase iniziale
+  mid_game      TEXT NOT NULL,  -- Metà partita
+  teamfights    TEXT NOT NULL,  -- Scontri di squadra
+  mistakes      TEXT NOT NULL,  -- Errori da evitare
   patch         VARCHAR(10)  NOT NULL,
   created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at    TIMESTAMP NULL DEFAULT NULL,  -- impostare con NOW() negli UPDATE
@@ -82,7 +86,6 @@ CREATE TABLE guides (
   KEY idx_guides_champion (champion_id),
   KEY idx_guides_role (role_id),
   KEY idx_guides_user (user_id),
-  FULLTEXT KEY ft_guides_text (title, strategy_text),
   CONSTRAINT fk_guides_user     FOREIGN KEY (user_id)     REFERENCES users (id)     ON DELETE CASCADE,
   CONSTRAINT fk_guides_champion FOREIGN KEY (champion_id) REFERENCES champions (id) ON DELETE RESTRICT,
   CONSTRAINT fk_guides_role     FOREIGN KEY (role_id)     REFERENCES roles (id)     ON DELETE RESTRICT

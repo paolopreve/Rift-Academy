@@ -1,4 +1,4 @@
-# ⚔️ Rift Academy — Guide e build per League of Legends
+# Rift Academy — Guide e build per League of Legends
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -10,33 +10,33 @@
 
 ---
 
-## 📌 Indice
-- [Descrizione del progetto](#-descrizione-del-progetto)
-- [Tecnologie e architettura](#️-tecnologie-e-architettura)
-- [Funzionalità e ruoli utente](#-funzionalità-e-ruoli-utente)
-- [Grafica](#-grafica)
-- [Struttura del repository](#-struttura-del-repository)
-- [Sicurezza, accessibilità e SEO](#-sicurezza-accessibilità-e-seo)
-- [Avvio in locale](#-avvio-in-locale)
-- [Note per lo sviluppo](#-note-per-lo-sviluppo)
-- [Installazione sul server del corso](#-installazione-sul-server-del-corso)
-- [Prima della consegna](#-prima-della-consegna)
-- [Credenziali di test](#-credenziali-di-test)
+## Indice
+- [Descrizione del progetto](#descrizione-del-progetto)
+- [Tecnologie e architettura](#tecnologie-e-architettura)
+- [Funzionalità e ruoli utente](#funzionalità-e-ruoli-utente)
+- [Grafica](#grafica)
+- [Struttura del repository](#struttura-del-repository)
+- [Sicurezza, accessibilità e SEO](#sicurezza-accessibilità-e-seo)
+- [Avvio in locale](#avvio-in-locale)
+- [Note per lo sviluppo](#note-per-lo-sviluppo)
+- [Installazione sul server del corso](#installazione-sul-server-del-corso)
+- [Prima della consegna](#prima-della-consegna)
+- [Credenziali di test](#credenziali-di-test)
 
 ---
 
-## 📖 Descrizione del progetto
+## Descrizione del progetto
 
 Rift Academy permette di:
-- 📖 **leggere e scrivere guide** strategiche per ogni campione;
-- 🛡️ **proporre build** di oggetti e rune;
-- 🧭 **sfogliare le guide per ruolo** (Top, Jungle, Mid, Bot, Support) o cercarle per titolo e campione;
-- 💬 **interagire** con la community tramite voti, commenti, preferiti e segnalazioni;
-- ⚙️ **moderare i contenuti** da un pannello di amministrazione.
+- **leggere e scrivere guide** strategiche per ogni campione;
+- **proporre build** di oggetti e rune;
+- **sfogliare le guide per ruolo** (Top, Jungle, Mid, Bot, Support) o cercarle per titolo e campione;
+- **interagire** con la community tramite voti, commenti, preferiti e segnalazioni;
+- **moderare i contenuti** da un pannello di amministrazione.
 
 ---
 
-## 🛠️ Tecnologie e architettura
+## Tecnologie e architettura
 
 Contenuto, presentazione e comportamento sono separati:
 
@@ -45,12 +45,12 @@ Contenuto, presentazione e comportamento sono separati:
 | **Struttura** | HTML5 semantico | Sintassi compatibile XML. Template in `templates/` con segnaposto `{{nome}}` riempiti da PHP. |
 | **Presentazione** | CSS3 puro | Mobile first, CSS Grid e Flexbox, variabili in `:root`, nessun framework. |
 | **Comportamento** | JavaScript vanilla | Validazione dei form lato client (miglioramento progressivo: il sito funziona anche senza JS). |
-| **Backend** | PHP 7.3+ | Nessun framework. Sessioni, ruoli, CRUD. Con Docker gira su PHP 8.2. |
+| **Backend** | PHP 8.1+ | Nessun framework, database con MySQLi. Sessioni, ruoli, CRUD. Con Docker gira su PHP 8.2. |
 | **Database** | MySQL / MariaDB | InnoDB, utf8mb4, schema in terza forma normale (3FN). |
 
 ---
 
-## 👥 Funzionalità e ruoli utente
+## Funzionalità e ruoli utente
 
 ```mermaid
 graph TD
@@ -59,26 +59,26 @@ graph TD
     E[Amministratore] -->|Modera e gestisce| F[Utenti, contenuti e catalogo]
 ```
 
-### 1. 🌐 Visitatore
+### 1. Visitatore
 - **Home** con presentazione, ricerca, riquadri "Sfoglia per ruolo" e ultime guide.
-- **Pagina Guide** (`search.php`): elenco di tutte le guide, ricerca per titolo o campione e filtro per corsia.
+- **Pagina Guide** (`guide.php`): elenco di tutte le guide, ricerca per titolo o campione e filtro per corsia.
 - **Catalogo campioni** filtrabile per ruolo.
-- Lettura delle guide (strategia, oggetti, rune, voto medio) e dei commenti.
+- Lettura delle guide (strategia in quattro parti: fase iniziale, metà partita, scontri di squadra, errori da evitare; oggetti, rune, voto medio) e dei commenti.
 
-### 2. 👤 Utente registrato (`user`)
+### 2. Utente registrato (`user`)
 - Registrazione, login e logout.
 - **Guide:** creazione, modifica ed eliminazione delle proprie guide.
 - **Interazione:** commenti, un voto da 1 a 5 per guida (non sulle proprie), preferiti, segnalazioni di guide e commenti.
 - **Profilo** con le proprie guide e i preferiti.
 
-### 3. 🛡️ Amministratore (`admin`)
+### 3. Amministratore (`admin`)
 - **Moderazione:** segnalazioni aperte, eliminazione di guide e commenti.
 - **Utenti:** sospensione (blocca il login ma conserva i contenuti), riattivazione, eliminazione.
 - **Catalogo:** inserimento e modifica dei campioni e dei loro ruoli.
 
 ---
 
-## 🎨 Grafica
+## Grafica
 
 - **Tema scuro** con accento oro (`#f2b53a`). Griglia di sfondo e bagliore dorato in un'unica immagine decorativa (`images/sfondo.webp`, 11 KB) impostata come sfondo nel CSS.
 - **Font di sistema**, nessun file da scaricare: `Verdana, Geneva, Tahoma, sans-serif` per il testo (x alta, lettere ben distinte) e `Georgia, "Times New Roman", Times, serif` per i titoli. Ogni elenco è chiuso dalla famiglia generica, come indicato nelle slide.
@@ -88,45 +88,47 @@ graph TD
 
 ---
 
-## 📂 Struttura del repository
+## Struttura del repository
 
 ```plaintext
 Rift-Academy/
-├── 📄 Dockerfile, docker-compose.yml   # Ambiente locale (Apache + PHP 8.2, MySQL 8)
-├── 📄 build-order.md                   # Ordine seguito per completare i file
-└── 📁 rift-academy/                    # Il sito (questa cartella va sul server)
-    ├── 📄 index.php              # Home
-    ├── 📄 champions.php          # Catalogo campioni con filtro per ruolo
-    ├── 📄 search.php             # Elenco guide, ricerca e filtro per corsia
-    ├── 📄 guide_detail.php       # Dettaglio guida, voti, commenti
-    ├── 📄 404.php                # Pagina di errore
+├── Dockerfile, docker-compose.yml   # Ambiente locale (Apache + PHP 8.2, MySQL 8)
+├── build-order.md                   # Ordine seguito per completare i file
+└── rift-academy/                    # Il sito (questa cartella va sul server)
+    ├── index.php              # Home
+    ├── campioni.php          # Catalogo campioni con filtro per ruolo
+    ├── guide.php             # Elenco guide, ricerca e filtro per corsia
+    ├── guida.php       # Dettaglio guida, voti, commenti
+    ├── 404.php, 500.php       # Pagine di errore
+    ├── chi_siamo.php          # Presentazione del sito
+    ├── crediti.php            # Fonti di immagini e dati
     │
-    ├── 📄 login.php, register.php, logout.php
-    ├── 📄 create_guide.php, edit_guide.php, delete_guide.php
-    ├── 📄 profile.php            # Proprie guide e preferiti
-    ├── 📄 comment_action.php     # Crea/elimina commento (solo POST)
-    ├── 📄 rate_guide.php         # Voto 1-5 (solo POST)
-    ├── 📄 favorite_toggle.php    # Aggiunge/rimuove preferito (solo POST)
-    ├── 📄 report_content.php     # Segnalazione (solo POST)
+    ├── login.php, registrazione.php, logout.php
+    ├── nuova_guida.php, modifica_guida.php, elimina_guida.php
+    ├── profilo.php            # Proprie guide e preferiti
+    ├── commento.php     # Crea/elimina commento (solo POST)
+    ├── vota.php         # Voto 1-5 (solo POST)
+    ├── preferito.php    # Aggiunge/rimuove preferito (solo POST)
+    ├── segnala.php     # Segnalazione (solo POST)
     │
-    ├── 📄 admin_dashboard.php    # Moderazione e segnalazioni
-    ├── 📄 admin_users.php        # Gestione utenti
-    ├── 📄 admin_champions.php    # Catalogo campioni
+    ├── amministrazione.php    # Moderazione e segnalazioni
+    ├── admin_utenti.php        # Gestione utenti
+    ├── admin_campioni.php    # Catalogo campioni
     │
-    ├── 📄 .htaccess              # Codifica, 404, cache e compressione
-    ├── 📁 includes/              # config.php, db.php, auth.php, functions.php
-    ├── 📁 templates/             # header, footer e un template per pagina
-    ├── 📁 css/                   # style.css (base e cellulare), desktop.css (tablet e computer), print.css (stampa)
-    ├── 📁 js/                    # validation.js, nav.js
-    ├── 📁 images/                # logo, roles/, icons/, champions/, items/, runes/
-    └── 📁 sql/                   # schema.sql (tabelle) e data.sql (dati di esempio)
+    ├── .htaccess              # Codifica, 404, cache e compressione
+    ├── includes/              # config.php, db.php, auth.php, functions.php
+    ├── templates/             # header, footer e un template per pagina
+    ├── css/                   # style.css (base e cellulare), desktop.css (tablet e computer), print.css (stampa)
+    ├── js/                    # funzioni_comuni.js + uno script per form, menu.js
+    ├── images/                # logo, roles/, icons/, champions/, items/, runes/
+    └── sql/                   # schema.sql (tabelle) e data.sql (dati di esempio)
 ```
 
 ---
 
-## 🔒 Sicurezza, accessibilità e SEO
+## Sicurezza, accessibilità e SEO
 
-### 🎨 Organizzazione del CSS
+### Organizzazione del CSS
 Tre fogli di stile, collegati in `templates/header.html` con l'attributo `media`:
 
 | File | `media` | Contenuto |
@@ -137,14 +139,14 @@ Tre fogli di stile, collegati in `templates/header.html` con l'attributo `media`
 
 Ogni file è commentato sezione per sezione. I punti di passaggio sono in `em`, quindi seguono lo zoom del testo.
 
-### 🛡️ Sicurezza
-- **Prepared statement** PDO in tutte le query (niente SQL injection). Nelle ricerche `LIKE` i caratteri `%` e `_` vengono resi innocui.
+### Sicurezza
+- **Prepared statement** con la libreria MySQLi in tutte le query (niente SQL injection). Nelle ricerche `LIKE` i caratteri `%` e `_` vengono resi innocui.
 - **Escape in output** con `e()` (`htmlspecialchars`) ogni volta che si stampa un dato inserito da un utente (niente XSS).
 - Password con `password_hash()` / `password_verify()`.
 - **Autorizzazione lato server** su ogni modifica o cancellazione: autore o admin, altrimenti HTTP 403.
-- **Token CSRF** in tutti i form POST, `session_regenerate_id()` al login, cookie di sessione `HttpOnly` e `SameSite=Lax`, login bloccato per gli utenti sospesi.
+- Azioni che modificano dati solo in POST, controllo dei permessi lato server, login bloccato per gli utenti sospesi.
 
-### ♿ Accessibilità (obiettivo WCAG 2.2 AA)
+### Accessibilità (obiettivo WCAG 2.2 AA)
 - Landmark semantici, un solo `h1` per pagina, titoli in ordine, `aria-current="page"` sulla voce di menu attiva.
 - Link **"Salta al contenuto"**: è il primo elemento raggiungibile con Tab e compare quando riceve il focus.
 - Navigazione completa da tastiera, focus sempre visibile (anello oro, contrasto 10:1), ordine visivo uguale all'ordine del codice.
@@ -154,14 +156,14 @@ Ogni file è commentato sezione per sezione. I punti di passaggio sono in `em`, 
 - Immagini decorative con `alt=""`, immagini informative con `alt` descrittivo. Moduli "Segnala" in `<details>` nativi.
 - Reflow a 320 px senza scroll orizzontale, zoom fino al 400%, `prefers-reduced-motion`, modalità ad alto contrasto di Windows (`forced-colors`), foglio di stampa dedicato.
 
-### ⚡ Prestazioni e SEO
+### Prestazioni e SEO
 - `title`, `meta description` e `meta keywords` per ogni pagina, con valori di riserva in `render_page()`.
 - Nessun font da scaricare, immagini ridotte in WebP, `loading="lazy"` sulle immagini fuori schermo, cache e compressione nel `.htaccess`.
 - **Lighthouse** sulla home: mobile 100 / 100 / 100 / 100, desktop 100 / 100 / 100 / 100 (Performance / Accessibilità / Best practice / SEO). Il test va fatto in una finestra in incognito: le estensioni del browser falsano i risultati.
 
 ---
 
-## 🚀 Avvio in locale
+## Avvio in locale
 
 ### Opzione A — Docker (consigliata)
 
@@ -198,7 +200,7 @@ Per ripartire con un database pulito: `docker compose down -v` e poi di nuovo `d
 
 ---
 
-## 🧰 Note per lo sviluppo
+## Note per lo sviluppo
 
 ### HTML compatibile XML
 - Tag in minuscolo e sempre chiusi: `<br />`, `<input ... />`, `<img ... />`.
@@ -213,14 +215,14 @@ Per ripartire con un database pulito: `docker compose down -v` e poi di nuovo `d
 - Nuove immagini dei campioni: aggiungi anche la versione `nome-small.webp` (larga 480 px) accanto al `.jpg`.
 
 ### Ruoli dei campioni
-I dati di Riot (Data Dragon) non contengono i ruoli di corsia: si assegnano da `admin_champions.php`.
+I dati di Riot (Data Dragon) non contengono i ruoli di corsia: si assegnano da `admin_campioni.php`.
 
 ### Nota legale
 Nomi e immagini dei campioni appartengono a Riot Games. Il footer riporta che Rift Academy non è approvata né sponsorizzata da Riot Games.
 
 ---
 
-## 🌐 Installazione sul server del corso
+## Installazione sul server del corso
 
 Il sito va su `tecweb.studenti.math.unipd.it`, nella home di uno dei componenti del gruppo. Si carica **solo** la cartella `rift-academy/`.
 - Verifica le **versioni** di PHP e MySQL con una pagina di prova.
@@ -230,7 +232,7 @@ Il sito va su `tecweb.studenti.math.unipd.it`, nella home di uno dei componenti 
 
 ---
 
-## ✅ Prima della consegna
+## Prima della consegna
 
 - [ ] Installazione da zero partendo dal dump del database
 - [ ] Validazione W3C di tutte le pagine (HTML e CSS)
@@ -241,21 +243,20 @@ Il sito va su `tecweb.studenti.math.unipd.it`, nella home di uno dei componenti 
 
 ---
 
-## 🔑 Credenziali di test
+## Credenziali di test
 
-> [!NOTE]
-> Sono gli utenti creati da `sql/data.sql`. Se cambi le password, aggiorna anche questo file.
+Sono gli utenti creati da `sql/data.sql`, con login e password uguali (`admin`/`admin` e `user`/`user`), come chiedono le regole di consegna.
 
 | Ruolo | Username | Password | Permessi |
 | :--- | :--- | :--- | :--- |
-| **Amministratore** | `admin` | `Admin2026!` | Moderazione, utenti e catalogo |
-| **Utente** | `utente` | `User2026!` | Guide proprie, commenti, voti, preferiti |
+| **Amministratore** | `admin` | `admin` | Moderazione, utenti e catalogo |
+| **Utente** | `user` | `user` | Guide proprie, commenti, voti, preferiti |
 
 `data.sql` crea anche tre utenti di esempio (`baronpit`, `wardbot`, `zaunite`, password `User2026!`), 19 campioni e 20 guide in italiano (4 per ruolo), con commenti, voti e segnalazioni.
 
 ---
 
-## 👨‍💻 Autori
+## Autori
 
 Progetto per l'insegnamento di **Tecnologie Web** — **Università degli Studi di Padova**, A.A. 2026/2027.
 

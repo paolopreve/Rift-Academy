@@ -3,10 +3,9 @@
 require_once 'includes/auth.php';
 
 require_post();
-csrf_check();
 logout_user();
 
-// La sessione e' stata distrutta: riaprirla per il messaggio.
+// nuova sessione solo per il messaggio nella home
 session_start();
 flash_set('Hai effettuato il logout.');
 redirect('index.php');

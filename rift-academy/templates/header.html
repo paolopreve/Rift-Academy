@@ -7,27 +7,29 @@
   <meta name="description" content="{{description}}" />
   <meta name="keywords" content="{{keywords}}" />
   <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
-  <!-- un foglio di stile per dispositivo (attributo media) -->
   <link rel="stylesheet" href="css/style.css" media="screen" />
   <link rel="stylesheet" href="css/desktop.css" media="screen and (min-width: 48em)" />
   <link rel="stylesheet" href="css/print.css" media="print" />
-  <script src="js/validation.js" defer="defer"></script>
-  <script src="js/nav.js" defer="defer"></script>
+  <script src="js/funzioni_comuni.js" defer="defer"></script>
+  {{script}}
+  <script src="js/menu.js" defer="defer"></script>
 </head>
 <body>
-  <a class="skip-link" href="#contenuto">Salta al contenuto</a>
-  <header class="site-header">
+  <a class="aiuti" href="#contenuto">Salta al contenuto</a>
+  <header class="site-header" id="inizio">
     <div class="header-inner">
-      <a class="brand" href="index.php"><img src="images/logo.svg" alt="" width="32" height="32" /> <span lang="en">Rift <em>Academy</em></span></a>
+      <a href="index.php" class="brand"><img src="images/logo.svg" alt="" width="32" height="32" /> <span lang="en">Rift Academy</span></a>
       <nav class="main-nav" aria-label="Navigazione principale">
         <ul>
           <li><a href="index.php"><span lang="en">Home</span></a></li>
-          <li><a href="champions.php">Campioni</a></li>
-          <li><a href="search.php">Guide</a></li>
+          <li><a href="campioni.php">Campioni</a></li>
+          <li><a href="guide.php">Guide</a></li>
+          <li><a href="chi_siamo.php">Chi siamo</a></li>
         </ul>
       </nav>
       {{nav_user}}
     </div>
   </header>
+  {{breadcrumb}}
   <main id="contenuto" tabindex="-1">
     {{flash}}

@@ -1,0 +1,18 @@
+<h1>Guide</h1>
+<form class="cerca-guide" role="search" action="guide.php" method="get">
+  <p>
+    <label for="q">Titolo o campione</label>
+    <input id="q" name="q" type="search" value="{{query}}" />
+  </p>
+  <p>
+    <label for="role">Corsia</label>
+    <select id="role" name="role">
+      {{role_options}}
+    </select>
+  </p>
+  <p><button type="submit">Cerca</button></p>
+</form>
+<section>
+  <h2 id="risultati">{{results_title}}</h2>
+  {{results}}
+</section>

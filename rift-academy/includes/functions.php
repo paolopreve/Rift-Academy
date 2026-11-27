@@ -1,28 +1,23 @@
 <?php
-// Funzioni comuni: escape, redirect, messaggi, rendering dei template.
-// Questo file non dipende da auth.php al momento del caricamento; render_page()
-// usa current_user() e csrf_field(), quindi le pagine caricano includes/auth.php.
+// functions.php - Funzioni comuni: escape, parametri, messaggi, composizione delle pagine.
 
-// Escape per l'OUTPUT di qualsiasi dato inserito dagli utenti (anti XSS).
+// Escape di ogni dato da stampare (contro XSS)
 function e($value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
-// Parole inglesi ricorrenti nel sito e nelle guide (gergo di League of Legends).
-// Le espressioni di più parole stanno prima, così vengono riconosciute intere.
+// Parole inglesi del gioco (quelle di più parole stanno prima)
 const PAROLE_INGLESI = [
-    'League of Legends', 'Riot Games', 'Rift Academy', 'late game', 'early game', 'team fight',
+    'League of Legends', 'Riot Games', 'Rift Academy', 'Home', 'late game', 'early game', 'team fight',
     'Top', 'Jungle', 'jungler', 'Mid', 'Bot', 'Support', 'ADC', 'build', 'patch',
     'community', 'rank', 'matchup', 'wave', 'combo', 'gank', 'ward', 'buff',
     'burst', 'carry', 'tank', 'roam', 'kite', 'Flash', 'Ultimate', 'password', 'email',
     'minion', 'Trinity Force',
 ];
 
-// Segna le parole inglesi con <span lang="en"> (WCAG 3.1.2): lo screen reader
-// le pronuncia in inglese. Va usata su testo GIA' ESCAPATO con e(): lavora solo
-// su parole intere e non tocca mai un attributo HTML.
-// Esempio: en(e('Fai il gank in Bot')) -> 'Fai il <span lang="en">gank</span> in <span lang="en">Bot</span>'
+// Mette <span lang="en"> intorno alle parole inglesi (per lo screen reader).
+// Da usare su testo già passato da e(), es. en(e($titolo))
 function en(string $escapedText): string
 {
     $alternative = array_map(function ($parola) {
@@ -96,19 +91,18 @@ function nav_user_html(): string
 {
     $u = current_user();
     if ($u === null) {
-        return '<ul class="user-nav"><li><a href="login.php">Accedi</a></li><li><a class="btn" href="register.php">Registrati</a></li></ul>';
+        return '<ul class="user-nav"><li><a href="login.php">Accedi</a></li><li><a class="btn" href="registrazione.php">Registrati</a></li></ul>';
     }
-    $html = '<ul class="user-nav"><li><a href="profile.php">Profilo</a></li>';
+    $html = '<ul class="user-nav"><li><a href="profilo.php">Profilo</a></li>';
     if ($u['role'] === 'admin') {
-        $html .= '<li><a href="admin_dashboard.php">Amministrazione</a></li>';
+        $html .= '<li><a href="amministrazione.php">Amministrazione</a></li>';
     }
-    $html .= '<li><a class="btn" href="create_guide.php">Nuova guida</a></li>';
-    $html .= '<li><form action="logout.php" method="post">' . csrf_field() . '<button type="submit">Esci</button></form></li></ul>';
+    $html .= '<li><a class="btn" href="nuova_guida.php">Nuova guida</a></li>';
+    $html .= '<li><form action="logout.php" method="post">' . '<button type="submit">Esci</button></form></li></ul>';
     return $html;
 }
 
-// Versione leggera di un'immagine (es. images/champions/ahri.jpg -> ahri-small.webp).
-// Se la versione ridotta non esiste si usa l'originale.
+// Versione ridotta dell'immagine (ahri.jpg -> ahri-small.webp), se esiste
 function img_small(string $path): string
 {
     $small = preg_replace('/\.(jpe?g|png)$/i', '-small.webp', $path);
@@ -129,9 +123,8 @@ function data_breve(string $mysqlDate): string
     return date('j', $ts) . ' ' . $mesi[(int) date('n', $ts) - 1] . ' ' . date('Y', $ts);
 }
 
-// Compone header + pagina + footer.
-// $meta: title, description (vengono escapati qui).
-// $vars: segnaposto {{nome}} => HTML GIA' ESCAPATO dal chiamante (usare e()).
+// Compone header + pagina + footer e sostituisce i segnaposto {{nome}}.
+// I valori di $vars devono essere già passati da e().
 function render_page(string $template, array $meta, array $vars = []): void
 {
     $base = __DIR__ . '/../';
@@ -145,11 +138,13 @@ function render_page(string $template, array $meta, array $vars = []): void
         '{{keywords}}'    => e(!empty($meta['keywords']) ? $meta['keywords'] : 'League of Legends, guide, build, rune, campioni, Top, Jungle, Mid, Bot, Support'),
         '{{nav_user}}'    => nav_user_html(),
         '{{flash}}'       => flash_html(),
+        '{{script}}'      => !empty($meta['script']) ? '<script src="js/' . e($meta['script']) . '" defer="defer"></script>' : '',
+        '{{breadcrumb}}'  => breadcrumb_html($meta['percorso'] ?? percorso_predefinito($meta['title'] ?? '')),
     ]);
 
-    // Segna la voce di menu della pagina corrente (aria-current, letto dagli screen reader)
-    $current = basename($_SERVER['SCRIPT_NAME']);
-    $header = str_replace('<li><a href="' . $current . '">', '<li><a href="' . $current . '" aria-current="page">', $header);
+    // niente link circolari nel menu e nel piè di pagina
+    $header = togli_link_circolari($header);
+    $footer = togli_link_circolari($footer);
 
     $repl = [];
     foreach ($vars as $key => $html) {
@@ -157,9 +152,55 @@ function render_page(string $template, array $meta, array $vars = []): void
     }
     $page = strtr($page, $repl);
 
-    // Rimuove eventuali segnaposto non valorizzati.
+    // toglie i segnaposto rimasti vuoti
     $out = preg_replace('/\{\{[a-z_]+\}\}/', '', $header . $page . $footer);
 
     header('Content-Type: text/html; charset=utf-8');
     echo $out;
+}
+
+// Breadcrumb predefinito: Home > nome della pagina (preso dal titolo)
+function percorso_predefinito(string $titolo): array
+{
+    if (basename($_SERVER['SCRIPT_NAME']) === 'index.php') {
+        return [['Home', '']];
+    }
+    $nome = preg_replace('/ - Rift Academy$/', '', $titolo);
+    return [['Home', 'index.php'], [$nome, '']];
+}
+
+// Breadcrumb "Ti trovi in:": l'ultima voce è la pagina corrente, senza link
+function breadcrumb_html(array $percorso): string
+{
+    $voci = [];
+    $ultima = count($percorso) - 1;
+    foreach ($percorso as $i => $voce) {
+        $testo = en(e($voce[0]));
+        if ($i === $ultima) {
+            $voci[] = '<span aria-current="page">' . $testo . '</span>';
+        } else {
+            $voci[] = '<a href="' . e($voce[1]) . '">' . $testo . '</a>';
+        }
+    }
+    return '<nav class="breadcrumb" aria-label="Percorso di navigazione"><p>Ti trovi in: '
+        . implode(' &gt; ', $voci) . '</p></nav>';
+}
+
+// Il link alla pagina in cui ci si trova (query string compresa) diventa uno span
+function togli_link_circolari(string $html): string
+{
+    $uri = $_SERVER['REQUEST_URI'] ?? '';
+    $percorso = (string) parse_url($uri, PHP_URL_PATH);
+    $pagina = (substr($percorso, -1) === '/') ? 'index.php' : basename($percorso);
+    $query = parse_url($uri, PHP_URL_QUERY);
+    if (is_string($query) && $query !== '') {
+        $pagina .= '?' . $query;
+    }
+    $href = preg_quote(e($pagina), '/');
+    return preg_replace_callback('/<a ([^>]*)href="' . $href . '"([^>]*)>(.*?)<\/a>/s', function ($m) {
+        if (strpos($m[1] . $m[2], 'brand') !== false) {
+            return '<span class="brand">' . $m[3] . '</span>';
+        }
+        return '<span class="corrente" aria-current="page">' . $m[3] . '</span>';
+    }, $html);
 }

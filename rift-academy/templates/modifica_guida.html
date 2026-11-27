@@ -1,0 +1,52 @@
+<h1>Modifica guida</h1>
+{{errors}}
+<form action="modifica_guida.php?id={{guide_id}}" method="post" id="form-guida">
+  <p>
+    <label for="title">Titolo (obbligatorio, da 5 a 120 caratteri)</label>
+    <input id="title" name="title" type="text" required="required" maxlength="120" value="{{title_value}}" />
+  </p>
+  <p>
+    <label for="champion_id">Campione (obbligatorio)</label>
+    <select id="champion_id" name="champion_id" required="required">
+      {{champion_options}}
+    </select>
+  </p>
+  <p>
+    <label for="role_id">Ruolo (obbligatorio)</label>
+    <select id="role_id" name="role_id" required="required">
+      {{role_options}}
+    </select>
+  </p>
+  <p>
+    <label for="patch"><span lang="en">Patch</span> di riferimento (obbligatoria, es. 14.10)</label>
+    <input id="patch" name="patch" type="text" required="required" maxlength="5" value="{{patch_value}}" />
+  </p>
+  <fieldset>
+    <legend>Oggetti</legend>
+    {{item_checkboxes}}
+  </fieldset>
+  <fieldset>
+    <legend>Rune</legend>
+    {{rune_checkboxes}}
+  </fieldset>
+  <fieldset class="strategia-campi">
+    <legend>Strategia (tutte le parti sono obbligatorie, almeno 10 caratteri ciascuna)</legend>
+    <p>
+      <label for="early_game">Fase iniziale (corsia o primi giri della giungla)</label>
+      <textarea id="early_game" name="early_game" rows="4" cols="60" required="required">{{early_value}}</textarea>
+    </p>
+    <p>
+      <label for="mid_game">Metà partita</label>
+      <textarea id="mid_game" name="mid_game" rows="4" cols="60" required="required">{{mid_value}}</textarea>
+    </p>
+    <p>
+      <label for="teamfights">Scontri di squadra</label>
+      <textarea id="teamfights" name="teamfights" rows="4" cols="60" required="required">{{fights_value}}</textarea>
+    </p>
+    <p>
+      <label for="mistakes">Errori da evitare</label>
+      <textarea id="mistakes" name="mistakes" rows="4" cols="60" required="required">{{mistakes_value}}</textarea>
+    </p>
+  </fieldset>
+  <p><button type="submit">Salva modifiche</button></p>
+</form>

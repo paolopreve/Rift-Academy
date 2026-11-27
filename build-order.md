@@ -21,7 +21,7 @@ Per ogni file:
 Nulla funziona senza login: fare questi due per primi.
 
 - [ ] `login.php` — allegare `includes/auth.php`, `includes/functions.php`, `includes/db.php`, `templates/login.html`.
-- [ ] `register.php` — allegare `includes/auth.php`, `includes/functions.php`, `includes/db.php`, `templates/register.html`.
+- [ ] `registrazione.php` — allegare `includes/auth.php`, `includes/functions.php`, `includes/db.php`, `templates/registrazione.html`.
 
 **Verifica di fase:** registrare un nuovo utente, fare logout, rifare login con `admin` / `Admin2026!` e con `utente` / `User2026!`.
 
@@ -30,29 +30,29 @@ Nulla funziona senza login: fare questi due per primi.
 Non toccano permessi né scritture: buon seguito per abituare il modello allo stile delle query.
 
 - [ ] `index.php` — allegare `includes/db.php`, `includes/functions.php`, `templates/index.html`.
-- [ ] `champions.php` — allegare `includes/db.php`, `includes/functions.php`, `templates/champions.html`.
-- [ ] `search.php` — allegare `includes/db.php`, `includes/functions.php`, `templates/search.html`.
+- [ ] `campioni.php` — allegare `includes/db.php`, `includes/functions.php`, `templates/campioni.html`.
+- [ ] `guide.php` — allegare `includes/db.php`, `includes/functions.php`, `templates/guide.html`.
 
 **Verifica di fase:** la home mostra le ultime guide, il catalogo campioni filtra per ruolo, la ricerca trova una guida per titolo.
 
 ## Fase 3 — Creazione e modifica guida
 
-Fare `create_guide.php` per primo: `edit_guide.php` riusa lo stesso schema di form e di validazione.
+Fare `nuova_guida.php` per primo: `modifica_guida.php` riusa lo stesso schema di form e di validazione.
 
-- [ ] `create_guide.php` — allegare `includes/auth.php`, `includes/db.php`, `includes/functions.php`, `templates/create_guide.html`, `sql/schema.sql`.
-- [ ] `edit_guide.php` — allegare gli stessi file di sopra più `templates/edit_guide.html`. Menzionare nel prompt: *"Segui lo stesso schema di create_guide.php, ma con controllo is_owner_or_admin()."*
+- [ ] `nuova_guida.php` — allegare `includes/auth.php`, `includes/db.php`, `includes/functions.php`, `templates/nuova_guida.html`, `sql/schema.sql`.
+- [ ] `modifica_guida.php` — allegare gli stessi file di sopra più `templates/modifica_guida.html`. Menzionare nel prompt: *"Segui lo stesso schema di nuova_guida.php, ma con controllo is_owner_or_admin()."*
 
 **Verifica di fase:** da utente loggato, creare una guida nuova e poi modificarla; provare a modificare una guida di un altro utente e verificare che risponda 403.
 
 ## Fase 4 — Azioni POST sulla guida
 
-Piccoli script simili tra loro: `delete_guide.php` prima (serve a ripulire i test di Fase 3), poi gli altri in un ordine qualsiasi.
+Piccoli script simili tra loro: `elimina_guida.php` prima (serve a ripulire i test di Fase 3), poi gli altri in un ordine qualsiasi.
 
-- [ ] `delete_guide.php` — allegare `includes/auth.php`, `includes/db.php`.
-- [ ] `comment_action.php` — allegare `includes/auth.php`, `includes/db.php`, `includes/functions.php`.
-- [ ] `rate_guide.php` — allegare `includes/auth.php`, `includes/db.php`.
-- [ ] `favorite_toggle.php` — allegare `includes/auth.php`, `includes/db.php`.
-- [ ] `report_content.php` — allegare `includes/auth.php`, `includes/db.php`, `includes/functions.php`.
+- [ ] `elimina_guida.php` — allegare `includes/auth.php`, `includes/db.php`.
+- [ ] `commento.php` — allegare `includes/auth.php`, `includes/db.php`, `includes/functions.php`.
+- [ ] `vota.php` — allegare `includes/auth.php`, `includes/db.php`.
+- [ ] `preferito.php` — allegare `includes/auth.php`, `includes/db.php`.
+- [ ] `segnala.php` — allegare `includes/auth.php`, `includes/db.php`, `includes/functions.php`.
 
 **Verifica di fase:** da una guida, provare commento, voto, preferito e segnalazione; cancellare una guida propria.
 
@@ -60,13 +60,13 @@ Piccoli script simili tra loro: `delete_guide.php` prima (serve a ripulire i tes
 
 Va dopo la Fase 4 perché mostra commenti, voti e i pulsanti che quegli script gestiscono.
 
-- [ ] `guide_detail.php` — allegare `includes/auth.php`, `includes/db.php`, `includes/functions.php`, `templates/guide_detail.html`.
+- [ ] `guida.php` — allegare `includes/auth.php`, `includes/db.php`, `includes/functions.php`, `templates/guida.html`.
 
 **Verifica di fase:** aprire una guida e vedere build, media voti, commenti e i pulsanti valuta/preferito/segnala/modifica, corretti in base a chi è loggato.
 
 ## Fase 6 — Profilo utente
 
-- [ ] `profile.php` — allegare `includes/auth.php`, `includes/db.php`, `includes/functions.php`, `templates/profile.html`.
+- [ ] `profilo.php` — allegare `includes/auth.php`, `includes/db.php`, `includes/functions.php`, `templates/profilo.html`.
 
 **Verifica di fase:** il profilo elenca le proprie guide (con link a modifica/elimina) e i preferiti salvati.
 
@@ -74,9 +74,9 @@ Va dopo la Fase 4 perché mostra commenti, voti e i pulsanti che quegli script g
 
 Indipendenti tra loro, in un ordine qualsiasi.
 
-- [ ] `admin_dashboard.php` — allegare `includes/auth.php`, `includes/db.php`, `includes/functions.php`, `templates/admin_dashboard.html`.
-- [ ] `admin_users.php` — allegare `includes/auth.php`, `includes/db.php`, `templates/admin_users.html`.
-- [ ] `admin_champions.php` — allegare `includes/auth.php`, `includes/db.php`, `includes/functions.php`, `templates/admin_champions.html`, `sql/schema.sql`.
+- [ ] `amministrazione.php` — allegare `includes/auth.php`, `includes/db.php`, `includes/functions.php`, `templates/amministrazione.html`.
+- [ ] `admin_utenti.php` — allegare `includes/auth.php`, `includes/db.php`, `templates/admin_utenti.html`.
+- [ ] `admin_campioni.php` — allegare `includes/auth.php`, `includes/db.php`, `includes/functions.php`, `templates/admin_campioni.html`, `sql/schema.sql`.
 
 **Verifica di fase:** da `admin`, moderare una segnalazione, sospendere e riattivare l'utente di test, aggiungere un campione dal pannello.
 

@@ -1,10 +1,6 @@
-/* ==========================================================================
-   RIFT ACADEMY - print.css
-   Foglio di stile per la STAMPA (link con media="print").
-   style.css e desktop.css hanno media="screen", quindi in stampa non
-   vengono applicati: questo file è completo da solo.
-   In stampa si usano unità assolute (pt, cm), adatte alla carta
-   ========================================================================== */
+/* Rift Academy - print.css
+   Stampa (media="print"). style.css e desktop.css valgono solo per lo
+   schermo, quindi questo file parte da zero. Unità in pt e cm. */
 
 /* margini del foglio */
 @page { margin: 2cm; }
@@ -22,41 +18,59 @@ body {
 /* si nasconde tutto ciò che su carta non serve: menu, moduli, pulsanti,
    immagini decorative */
 .site-header,
-.skip-link,
+.breadcrumb,
+.aiuti,
 .site-footer,
 form,
 button,
 details.report,
-.cta,
-.roles,
+.invito,
+.ruoli,
 .guide-card-banner,
 .guide-item img,
 .visually-hidden { display: none; }
 
+/* il menu non si stampa: il nome del sito va in cima al foglio */
+body::before {
+  content: "Rift Academy - guide per League of Legends";
+  display: block;
+  margin-bottom: 12pt;
+  padding-bottom: 4pt;
+  border-bottom: 1pt solid #000;
+  font-size: 10pt;
+}
+
 h1 { font-size: 22pt; margin: 0 0 12pt; }
 h2 { font-size: 16pt; margin: 18pt 0 6pt; }
 h3 { font-size: 13pt; margin: 12pt 0 4pt; }
-.eyebrow, .meta, .excerpt, .guide-card-foot, .guide-item p { font-size: 10pt; color: #333; }
+h2, h3 { break-after: avoid; }   /* un titolo non resta da solo in fondo alla pagina */
+p { orphans: 3; widows: 3; }
+.meta, .excerpt, .guide-card-foot, .guide-item p { font-size: 10pt; color: #333; }
 
 /* le liste usate come griglie tornano liste semplici */
 ul { padding-left: 1.2em; }
 .guide-list, .role-grid { list-style: none; padding: 0; }
 
 /* riquadri: un bordo sottile e mai spezzati tra due pagine */
-.latest,
+.ultime,
 .guide-card,
 .guide-item,
 .champion-card,
-section[aria-labelledby="commenti"] li {
+.commenti li {
   border: 1px solid #999;
   padding: 6pt 8pt;
   margin-bottom: 8pt;
   break-inside: avoid;
 }
 
-/* campioni: piccoli, in fila */
+/* campioni: tre per riga, immagine piccola per consumare poco inchiostro */
 .champion-card { display: inline-block; width: 30%; vertical-align: top; }
-.champion-card img { max-width: 100%; }
+.champion-card img { width: 2.5cm; height: auto; }
+
+/* pagina della guida: niente colonna delle azioni, icone piccole */
+.guide-side section:last-child { display: none; }
+.build img { width: 0.6cm; height: 0.6cm; }
+.strategia p { margin: 0 0 6pt; }
 
 table { border-collapse: collapse; width: 100%; }
 th, td { border: 1px solid #000; padding: 4pt; text-align: left; }
