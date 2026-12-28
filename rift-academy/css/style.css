@@ -518,7 +518,7 @@ fieldset.strategia-campi textarea { max-width: none; min-height: 6rem; }
 legend { font-weight: bold; padding: 0 0.3rem; }
 
 /* errori: il testo spiega sempre cosa correggere, il rosso è solo un aiuto */
-.field-error { color: var(--errore); font-weight: bold; margin: 0.25rem 0 0; }
+.field-error { display: block; color: var(--errore); font-weight: bold; margin: 0.25rem 0 0; }
 [aria-invalid="true"] { border: 2px solid var(--errore); }
 
 .form-errors,
