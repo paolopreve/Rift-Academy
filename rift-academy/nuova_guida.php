@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // le quattro parti della strategia: tutte obbligatorie, almeno 10 caratteri
     $parti = ['Fase iniziale' => $early, 'Metà partita' => $mid, 'Scontri di squadra' => $fights, 'Errori da evitare' => $mistakes];
     foreach ($parti as $nome => $testo) {
-        if (mb_strlen($testo) < 10) {
+        if (mb_strlen($testo) < 10 || mb_strlen($testo) > 5000) {
             $errors[] = 'La parte "' . $nome . '" deve avere almeno 10 caratteri.';
         }
     }
@@ -63,12 +63,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!in_array($role_id, $validRoles, true)) {
         $errors[] = 'Seleziona un ruolo dall\'elenco.';
     }
-    if (count(array_diff($item_ids, $validItems)) > 0) {
+    // Ogni oggetto scelto deve esistere nel database
+	foreach ($item_ids as $item_id) {
+    if (!in_array($item_id, $validItems, true)) {
         $errors[] = 'Uno degli oggetti scelti non è valido.';
+        break;
     }
-    if (count(array_diff($rune_ids, $validRunes)) > 0) {
+	}
+
+	// Ogni runa scelta deve esistere nel database
+foreach ($rune_ids as $rune_id) {
+    if (!in_array($rune_id, $validRunes, true)) {
         $errors[] = 'Una delle rune scelte non è valida.';
-    }
+        break;
+    	}
+	}
 
     if (empty($errors)) {
         $conn = db();
@@ -103,32 +112,64 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+// Menu dei campioni: la prima voce è vuota, poi un'opzione per ogni campione.
+// Se l'utente aveva già scelto un campione, quell'opzione resta selezionata.
+// (nel caso l'utente avesse inserito opzioni non valide)
+
 $champion_options = '<option value="">Seleziona un campione</option>';
 foreach ($champions as $champion) {
-    $sel = ((int) $champion['id'] === $champion_id) ? ' selected="selected"' : '';
-    $champion_options .= '<option value="' . e($champion['id']) . '"' . $sel . '>' . e($champion['name']) . '</option>';
+    if ((int) $champion['id'] === $champion_id) {
+        $selezionato = ' selected="selected"';
+    } else {
+        $selezionato = '';
+    }
+    $champion_options .= '<option value="' . e($champion['id']) . '"' . $selezionato . '>'
+        . e($champion['name']) . '</option>';
 }
 
+// Menu dei ruoli, come quello dei campioni (i nomi dei ruoli sono in inglese)
 $role_options = '<option value="">Seleziona un ruolo</option>';
 foreach ($roles as $role) {
-    $sel = ((int) $role['id'] === $role_id) ? ' selected="selected"' : '';
-    $role_options .= '<option value="' . e($role['id']) . '" lang="en"' . $sel . '>' . e($role['name']) . '</option>';
+    if ((int) $role['id'] === $role_id) {
+        $selezionato = ' selected="selected"';
+    } else {
+        $selezionato = '';
+    }
+    $role_options .= '<option value="' . e($role['id']) . '" lang="en"' . $selezionato . '>'
+        . e($role['name']) . '</option>';
 }
 
+// Caselle degli oggetti: quelle già scelte dall'utente restano spuntate
 $item_checkboxes = '';
 foreach ($items as $item) {
-    $chk = in_array((int) $item['id'], $item_ids, true) ? ' checked="checked"' : '';
-    $item_checkboxes .= '<p><input id="item_' . e($item['id']) . '" type="checkbox" name="items[]" value="' . e($item['id']) . '"' . $chk . ' /> '
-        . '<label class="inline-label" for="item_' . e($item['id']) . '" lang="en">' . e($item['name']) . '</label></p>';
+    if (in_array((int) $item['id'], $item_ids, true)) {
+        $spuntato = ' checked="checked"';
+    } else {
+        $spuntato = '';
+    }
+    $idCasella = 'item_' . e($item['id']);
+    $item_checkboxes .= '<p>'
+        . '<input id="' . $idCasella . '" type="checkbox" name="items[]" value="' . e($item['id']) . '"' . $spuntato . ' /> '
+        . '<label class="inline-label" for="' . $idCasella . '" lang="en">' . e($item['name']) . '</label>'
+        . '</p>';
 }
 
+// Caselle delle rune, come quelle degli oggetti
 $rune_checkboxes = '';
 foreach ($runes as $rune) {
-    $chk = in_array((int) $rune['id'], $rune_ids, true) ? ' checked="checked"' : '';
-    $rune_checkboxes .= '<p><input id="rune_' . e($rune['id']) . '" type="checkbox" name="runes[]" value="' . e($rune['id']) . '"' . $chk . ' /> '
-        . '<label class="inline-label" for="rune_' . e($rune['id']) . '" lang="en">' . e($rune['name']) . '</label></p>';
+    if (in_array((int) $rune['id'], $rune_ids, true)) {
+        $spuntato = ' checked="checked"';
+    } else {
+        $spuntato = '';
+    }
+    $idCasella = 'rune_' . e($rune['id']);
+    $rune_checkboxes .= '<p>'
+        . '<input id="' . $idCasella . '" type="checkbox" name="runes[]" value="' . e($rune['id']) . '"' . $spuntato . ' /> '
+        . '<label class="inline-label" for="' . $idCasella . '" lang="en">' . e($rune['name']) . '</label>'
+        . '</p>';
 }
 
+// Monto la pagina: template, dati per l'header e valori per i segnaposto {{...}}
 render_page('templates/nuova_guida.html', [
     'script'      => 'form_guida.js',
     'title'       => 'Nuova guida - Rift Academy',
